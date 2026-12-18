@@ -44,6 +44,7 @@ public/favicon.svg
 - **Icons:** Material Symbols inlined as SVG from `@material-symbols/svg-400`. To add one, import it in `src/components/Icon.astro`.
 - **No third-party requests:** fonts (Inter via Fontsource) and icons are bundled. The site loads nothing from Google or other CDNs.
 - **Contact form:** there is no backend. The form builds a `mailto:` link that opens the visitor's email app with the message ready.
+- **Hosting:** `wrangler.jsonc` configures Cloudflare Workers to serve `dist/` as static assets, with `404.html` for unknown routes.
 - **Domain:** `site` in `astro.config.mjs` sets the canonical and `hreflang` URLs.
 
 ## License
