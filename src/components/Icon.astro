@@ -17,9 +17,13 @@ import shop from '@material-symbols/svg-400/outlined/shop.svg?raw';
 import terminal from '@material-symbols/svg-400/outlined/terminal.svg?raw';
 import content_copy from '@material-symbols/svg-400/outlined/content_copy.svg?raw';
 import send from '@material-symbols/svg-400/outlined/send.svg?raw';
+// Logos de marca (Simple Icons, viewBox 24x24).
+import github from 'simple-icons/icons/github.svg?raw';
+import googleplay from 'simple-icons/icons/googleplay.svg?raw';
 import verified_user from '@material-symbols/svg-400/outlined/verified_user.svg?raw';
 
-const icons = { arrow_back, arrow_forward, bookmark_added, check_circle, code, dark_mode, draw, ink_pen, light_mode, lock, mail, picture_as_pdf, shop, terminal, verified_user, content_copy, send };
+const icons = { arrow_back, arrow_forward, bookmark_added, check_circle, code, dark_mode, draw, ink_pen, light_mode, lock, mail, picture_as_pdf, shop, terminal, verified_user, content_copy, send, github, googleplay };
+const brands = new Set<string>(['github', 'googleplay']);
 export type IconName = keyof typeof icons;
 
 interface Props {
@@ -34,7 +38,7 @@ const path = icons[name].match(/<path[^>]*\/>/g)?.join('') ?? '';
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 -960 960 960"
+  viewBox={brands.has(name) ? '0 0 24 24' : '0 -960 960 960'}
   width={size}
   height={size}
   fill="currentColor"

@@ -49,4 +49,4 @@ public/favicon.svg
 
 ## License
 
-© 2026 Firmo.
+[MIT](LICENSE) © 2026 Marco Sanz Pérez
