@@ -111,63 +111,94 @@ const en: Dictionary = {
     back: 'Back to home',
     title: 'Privacy Policy',
     updated: 'Last updated: December 18, 2026',
-    summaryTitle: 'Your documents never leave your phone',
-    summary:
-      'In short: Firmo does not collect, upload or share any personal data, signature or PDF document. Everything stays on your device.',
+    intro:
+      'This policy explains how the **Firmo - Firmar PDF** app ("Firmo", "the app"), developed by **Marco Sanz Pérez** ("we", "us"), handles information.',
     sections: [
       {
-        title: '1. 100% local processing',
-        body: [
-          'Everything you do in Firmo (opening PDF files, drawing signatures, saving them to your personal library and generating the signed copy) runs exclusively in your device’s memory and storage.',
-          'Firmo has no servers of its own: no document or signature is ever sent over the internet.',
+        title: '1. Summary',
+        blocks: [
+          {
+            p: 'Firmo works completely offline. **We do not collect, store on servers, sell or share any personal data.** The app has no user accounts, shows no ads, includes no analytics or tracking tools and does not connect to the Internet.',
+          },
         ],
       },
       {
-        title: '2. Data stored on your device',
-        body: [
-          'The signatures you choose to save and the signed documents you export are stored only on your device: signatures in the app’s private storage and signed PDFs in the location you choose.',
-          'You can delete any saved signature from within the app. Uninstalling Firmo removes all of its private storage.',
+        title: '2. Information the app handles',
+        blocks: [
+          { p: 'The app only handles the following information, and always **on your device**:' },
+          {
+            list: [
+              '**Handwritten signatures:** the strokes you draw, their color, their optional name, whether they are favorites, and their creation and last-used dates. They are stored in a local database inside the app’s private storage.',
+              '**PDF documents:** only the files you choose with the system file picker are opened. Firmo reads the document to display it and add your signatures, but does not keep copies on any server. The signed PDF is saved wherever you decide or shared with the app you choose.',
+            ],
+          },
+          { p: 'None of this information is sent to us or to third parties.' },
         ],
       },
       {
-        title: '3. No data collection or sharing',
-        body: [
-          'Firmo does not collect personal or usage data, requires no sign-up or user accounts, and shares no information with third parties.',
-          'The app includes no third-party SDKs: no advertising, no analytics, no telemetry and no automatic crash reporting.',
+        title: '3. Permissions',
+        blocks: [
+          { p: 'Firmo does not request any special permissions. Specifically:' },
+          {
+            list: [
+              'It does **not** request Internet access.',
+              'It does **not** request general storage access: it uses the system file picker, which only grants access to the document you choose.',
+              'It does **not** access the camera, microphone, location, contacts or any other data on your device.',
+            ],
+          },
         ],
       },
       {
-        title: '4. File access',
-        body: [
-          'Firmo only accesses the PDF documents you explicitly select through the system file picker, or that you open with Firmo from another app.',
+        title: '4. Sharing documents',
+        blocks: [
+          {
+            p: 'If you use the share option, the signed PDF is sent to the app you choose (email, messaging, cloud storage, etc.) through the Android share menu. From that moment on, how the file is handled depends on that app and its own privacy policy.',
+          },
         ],
       },
       {
-        title: '5. Google Play',
-        body: [
-          'Firmo is distributed through Google Play. Google may process data related to app downloads and installs under its own privacy policy, which is independent of Firmo.',
+        title: '5. Backups',
+        blocks: [
+          {
+            p: 'If Android backup is turned on on your device, the system may include the app’s data (for example, your saved signatures) in your Google account backup. This backup is managed by Google according to your settings and its privacy policy; we have no access to it. You can turn it off in your device settings.',
+          },
         ],
       },
       {
-        title: '6. Open source and transparency',
-        body: [
-          'Firmo’s full source code is public and available on GitHub so anyone can review how it handles files.',
+        title: '6. Data retention and deletion',
+        blocks: [
+          {
+            p: 'Your signatures stay on your device until you delete them in the app. You can also erase all of Firmo’s data from Android settings (Apps > Firmo > Storage > Clear data) or by uninstalling the app.',
+          },
         ],
       },
       {
-        title: '7. Changes to this policy',
-        body: [
-          'If this policy changes, we will publish the new version on this page and update the “last updated” date.',
+        title: '7. Signature validity',
+        blocks: [
+          {
+            p: 'Firmo adds a graphic representation of your handwritten signature to the PDF. It is not a qualified or advanced electronic signature and does not include digital certificates. Check whether this type of signature is valid for your intended use.',
+          },
         ],
       },
       {
-        title: '8. Contact',
-        body: [
-          'If you have questions about this policy or how the app works, you can open an issue on the GitHub repository{email}.',
+        title: '8. Children',
+        blocks: [
+          { p: 'Firmo is not directed at children under 13 and does not collect data from any user, including children.' },
         ],
+      },
+      {
+        title: '9. Changes to this policy',
+        blocks: [
+          {
+            p: 'If the way the app handles information changes, we will update this policy and its "Last updated" date.',
+          },
+        ],
+      },
+      {
+        title: '10. Contact',
+        blocks: [{ p: 'If you have any questions about this policy, write to us at: {email}' }],
       },
     ],
-    emailJoiner: ' or write to ',
   },
   contact: {
     back: 'Back to home',

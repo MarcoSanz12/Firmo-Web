@@ -1,0 +1,21 @@
+---
+// Pinta un texto con **negritas** y el marcador {email} (enlace al correo de contacto).
+import { SITE } from '../config';
+
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(\*\*[^*]+\*\*|\{email\})/g).filter(Boolean);
+---
+
+{
+  parts.map((part) =>
+    part === '{email}' ? (
+      <a href={`mailto:${SITE.contactEmail}`} class="font-semibold underline underline-offset-2 text-fg">{SITE.contactEmail}</a>
+    ) : part.startsWith('**') ? (
+      <strong class="font-semibold text-fg">{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  )
+}

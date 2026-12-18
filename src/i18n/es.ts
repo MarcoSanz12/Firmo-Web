@@ -109,63 +109,94 @@ export default {
     back: 'Volver al inicio',
     title: 'Política de privacidad',
     updated: 'Última actualización: 18 de diciembre de 2026',
-    summaryTitle: 'Tus documentos nunca salen de tu móvil',
-    summary:
-      'En resumen: Firmo no recopila, almacena en servidores ni comparte ningún dato personal, firma o documento PDF. Todo se queda en tu dispositivo.',
+    intro:
+      'Esta política explica cómo trata la información la aplicación **Firmo - Firmar PDF** ("Firmo", "la app"), desarrollada por **Marco Sanz Pérez** ("nosotros").',
     sections: [
       {
-        title: '1. Procesamiento 100 % local',
-        body: [
-          'Todas las operaciones que realizas en Firmo (abrir archivos PDF, dibujar firmas, guardarlas en tu biblioteca personal y generar la copia firmada) se ejecutan exclusivamente en la memoria y el almacenamiento de tu dispositivo.',
-          'Firmo no tiene servidores propios: ningún documento ni firma se envía a internet.',
+        title: '1. Resumen',
+        blocks: [
+          {
+            p: 'Firmo funciona completamente sin conexión. **No recopilamos, no almacenamos en servidores, no vendemos ni compartimos ningún dato personal.** La app no tiene cuentas de usuario, no usa publicidad, no incluye herramientas de analítica ni de seguimiento y no se conecta a Internet.',
+          },
         ],
       },
       {
-        title: '2. Datos que se guardan en tu dispositivo',
-        body: [
-          'Las firmas que decides guardar y los documentos firmados que exportas se almacenan solo en tu dispositivo: las firmas en el almacenamiento privado de la app y los PDF firmados en la ubicación que tú elijas.',
-          'Puedes borrar cualquier firma guardada desde la propia app. Al desinstalar Firmo se elimina todo su almacenamiento privado.',
+        title: '2. Información que maneja la app',
+        blocks: [
+          { p: 'La app solo trata la siguiente información, y siempre **dentro de tu dispositivo**:' },
+          {
+            list: [
+              '**Firmas manuscritas:** los trazos que dibujas, su color, su nombre opcional, si son favoritas y las fechas de creación y último uso. Se guardan en una base de datos local dentro del almacenamiento privado de la app.',
+              '**Documentos PDF:** solo se abren los archivos que tú eliges con el selector de archivos del sistema. Firmo lee el documento para mostrarlo y añadir tus firmas, pero no conserva copias en ningún servidor. El PDF firmado se guarda donde tú decidas o se comparte con la aplicación que elijas.',
+            ],
+          },
+          { p: 'Ninguna de esta información se envía a nosotros ni a terceros.' },
         ],
       },
       {
-        title: '3. Sin recopilación ni cesión de datos',
-        body: [
-          'Firmo no recopila datos personales ni de uso, no requiere registro ni cuentas de usuario y no comparte ninguna información con terceros.',
-          'La app no incluye SDKs de terceros: ni publicidad, ni analítica, ni telemetría, ni informes automáticos de errores.',
+        title: '3. Permisos',
+        blocks: [
+          { p: 'Firmo no solicita permisos especiales. En concreto:' },
+          {
+            list: [
+              '**No** solicita acceso a Internet.',
+              '**No** solicita acceso general al almacenamiento: usa el selector de archivos del sistema, que solo da acceso al documento que tú eliges.',
+              '**No** accede a la cámara, el micrófono, la ubicación, los contactos ni ningún otro dato del dispositivo.',
+            ],
+          },
         ],
       },
       {
-        title: '4. Acceso a archivos',
-        body: [
-          'Firmo solo accede a los documentos PDF que tú seleccionas de forma explícita mediante el selector de archivos del sistema, o que abres con Firmo desde otra app.',
+        title: '4. Compartir documentos',
+        blocks: [
+          {
+            p: 'Si usas la opción de compartir, el PDF firmado se envía a la aplicación que tú elijas (correo, mensajería, almacenamiento en la nube, etc.) mediante el menú de compartir de Android. A partir de ese momento, el tratamiento del archivo depende de esa aplicación y de su propia política de privacidad.',
+          },
         ],
       },
       {
-        title: '5. Google Play',
-        body: [
-          'Firmo se distribuye a través de Google Play. Google puede tratar datos relacionados con la descarga e instalación de apps según su propia política de privacidad, ajena a Firmo.',
+        title: '5. Copias de seguridad',
+        blocks: [
+          {
+            p: 'Si tienes activada la copia de seguridad de Android en tu dispositivo, el sistema puede incluir los datos de la app (por ejemplo, tus firmas guardadas) en la copia de seguridad de tu cuenta de Google. Esta copia la gestiona Google según tu configuración y su política de privacidad; nosotros no tenemos acceso a ella. Puedes desactivarla en los ajustes de tu dispositivo.',
+          },
         ],
       },
       {
-        title: '6. Código abierto y transparencia',
-        body: [
-          'El código fuente completo de Firmo es público y está disponible en GitHub para que cualquier persona pueda revisar cómo trata los archivos.',
+        title: '6. Conservación y eliminación de datos',
+        blocks: [
+          {
+            p: 'Tus firmas permanecen en el dispositivo hasta que las eliminas desde la app. También puedes borrar todos los datos de Firmo desde los ajustes de Android (Aplicaciones > Firmo > Almacenamiento > Borrar datos) o desinstalando la app.',
+          },
         ],
       },
       {
-        title: '7. Cambios en esta política',
-        body: [
-          'Si esta política cambia, publicaremos la nueva versión en esta página y actualizaremos la fecha de última actualización.',
+        title: '7. Validez de la firma',
+        blocks: [
+          {
+            p: 'Firmo añade al PDF la representación gráfica de tu firma manuscrita. No es una firma electrónica cualificada ni avanzada y no incluye certificados digitales. Comprueba si este tipo de firma es válido para el uso que quieras darle.',
+          },
         ],
       },
       {
-        title: '8. Contacto',
-        body: [
-          'Si tienes dudas sobre esta política o sobre el funcionamiento de la app, puedes abrir un issue en el repositorio de GitHub{email}.',
+        title: '8. Menores',
+        blocks: [
+          { p: 'Firmo no está dirigida a menores de 13 años y no recopila datos de ningún usuario, incluidos los menores.' },
         ],
+      },
+      {
+        title: '9. Cambios en esta política',
+        blocks: [
+          {
+            p: 'Si cambia la forma en que la app trata la información, actualizaremos esta política y la fecha de "Última actualización".',
+          },
+        ],
+      },
+      {
+        title: '10. Contacto',
+        blocks: [{ p: 'Si tienes preguntas sobre esta política, escríbenos a: {email}' }],
       },
     ],
-    emailJoiner: ' o escribir a ',
   },
   contact: {
     back: 'Volver al inicio',
