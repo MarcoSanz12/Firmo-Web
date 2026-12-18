@@ -1,0 +1,61 @@
+---
+import { SITE } from '../config';
+import { routes, t, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+
+// Inserta el correo de contacto solo si está configurado en src/config.ts.
+function withEmail(text: string) {
+  const [before, after] = text.split('{email}');
+  return { before, after: after ?? '' };
+}
+---
+
+<article class="max-w-3xl mx-auto px-page-margin py-section md:py-16 flex flex-col gap-gutter-xl">
+  <div class="flex flex-col gap-gutter-md">
+    <a href={routes.home[lang]} class="inline-flex items-center gap-gutter-xs self-start text-label-md link-muted">
+      <Icon name="arrow_back" size={18} />
+      {dict.privacy.back}
+    </a>
+    <h1 class="text-display-lg-mobile md:text-display-lg text-fg text-balance">{dict.privacy.title}</h1>
+    <p class="text-body-md text-muted">{dict.privacy.updated}</p>
+  </div>
+
+  <section class="rounded-xl bg-light-primary dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface border border-line p-gutter-lg md:p-gutter-xl flex gap-gutter-md items-start">
+    <Icon name="verified_user" size={28} class="mt-1" />
+    <div class="flex flex-col gap-gutter-xs">
+      <h2 class="text-headline-md">{dict.privacy.summaryTitle}</h2>
+      <p class="text-body-lg text-light-on-primary-container dark:text-dark-on-surface-variant text-pretty">{dict.privacy.summary}</p>
+    </div>
+  </section>
+
+  {
+    dict.privacy.sections.map((section) => (
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="text-headline-md text-fg">{section.title}</h2>
+        {section.body.map((paragraph) => {
+          if (!paragraph.includes('{email}')) return <p class="text-body-lg text-muted text-pretty">{paragraph}</p>;
+          const { before, after } = withEmail(paragraph);
+          return (
+            <p class="text-body-lg text-muted text-pretty">
+              {before.replace(/GitHub$/, '')}
+              <a href={SITE.githubIssuesUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-fg">GitHub</a>
+              {SITE.contactEmail && (
+                <>
+                  {dict.privacy.emailJoiner}
+                  <a href={`mailto:${SITE.contactEmail}`} class="underline underline-offset-2 text-fg">{SITE.contactEmail}</a>
+                </>
+              )}
+              {after}
+            </p>
+          );
+        })}
+      </section>
+    ))
+  }
+</article>

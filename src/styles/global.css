@@ -1,0 +1,169 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+/* Modo oscuro por clase en <html> (toggle manual + preferencia del sistema). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta de los diseños de Stitch (claro / oscuro). */
+  --color-light-primary: #0a0a0a;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #27272a;
+  --color-light-on-primary-container: #e4e4e7;
+  --color-light-surface: #ffffff;
+  --color-light-surface-container-low: #fafafa;
+  --color-light-surface-container: #f4f4f5;
+  --color-light-surface-container-high: #e4e4e7;
+  --color-light-on-surface: #0a0a0a;
+  --color-light-on-surface-variant: #52525b;
+  --color-light-outline-variant: #e4e4e7;
+
+  --color-dark-primary: #fafafa;
+  --color-dark-on-primary: #0a0a0a;
+  --color-dark-secondary: #e4e4e7;
+  --color-dark-surface: #09090b;
+  --color-dark-surface-container-lowest: #09090b;
+  --color-dark-surface-container-low: #18181b;
+  --color-dark-surface-container: #18181b;
+  --color-dark-surface-container-high: #27272a;
+  --color-dark-on-surface: #fafafa;
+  --color-dark-on-surface-variant: #a1a1aa;
+  --color-dark-outline-variant: #27272a;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 40px;
+  --spacing-page-margin: 20px;
+
+  --text-display-lg: 40px;
+  --text-display-lg--line-height: 46px;
+  --text-display-lg--letter-spacing: -0.75px;
+  --text-display-lg--font-weight: 700;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 34px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+  --text-title-md: 17px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 16px;
+  --text-label-lg: 15px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 600;
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 500;
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  --ease-state-change: ease-out;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-light-primary);
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--color-dark-primary);
+  }
+}
+
+/* Utilidades semánticas para no repetir los pares claro/oscuro. */
+@utility text-fg {
+  color: var(--color-light-on-surface);
+  @variant dark { color: var(--color-dark-on-surface); }
+}
+@utility text-muted {
+  color: var(--color-light-on-surface-variant);
+  @variant dark { color: var(--color-dark-on-surface-variant); }
+}
+@utility border-line {
+  border-color: var(--color-light-outline-variant);
+  @variant dark { border-color: var(--color-dark-outline-variant); }
+}
+@utility bg-page {
+  background-color: var(--color-light-surface);
+  @variant dark { background-color: var(--color-dark-surface); }
+}
+@utility bg-band {
+  background-color: var(--color-light-surface-container-low);
+  @variant dark { background-color: var(--color-dark-surface-container-low); }
+}
+@utility bg-chip {
+  background-color: var(--color-light-surface-container);
+  @variant dark { background-color: var(--color-dark-surface-container); }
+}
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-gutter-sm);
+  border-radius: 9999px;
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+  &:active { transform: scale(0.95); }
+}
+@utility btn-primary {
+  background-color: var(--color-light-primary);
+  color: var(--color-light-on-primary);
+  &:hover { background-color: var(--color-light-primary-container); }
+  @variant dark {
+    background-color: var(--color-dark-primary);
+    color: var(--color-dark-on-primary);
+    &:hover { background-color: var(--color-dark-secondary); }
+  }
+}
+@utility btn-secondary {
+  background-color: var(--color-light-surface-container);
+  color: var(--color-light-on-surface);
+  border: 1px solid var(--color-light-outline-variant);
+  &:hover { background-color: var(--color-light-surface-container-high); }
+  @variant dark {
+    background-color: var(--color-dark-surface-container);
+    color: var(--color-dark-on-surface);
+    border-color: var(--color-dark-outline-variant);
+    &:hover { background-color: var(--color-dark-surface-container-high); }
+  }
+}
+@utility link-muted {
+  color: var(--color-light-on-surface-variant);
+  transition: color 120ms ease-out;
+  &:hover { color: var(--color-light-on-surface); }
+  @variant dark {
+    color: var(--color-dark-on-surface-variant);
+    &:hover { color: var(--color-dark-on-surface); }
+  }
+}

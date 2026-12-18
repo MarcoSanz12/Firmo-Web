@@ -1,0 +1,44 @@
+---
+// Iconos de Material Symbols (outlined) incrustados como SVG, sin fuentes externas.
+// Para añadir uno nuevo: impórtalo aquí y añádelo a `icons`.
+import arrow_back from '@material-symbols/svg-400/outlined/arrow_back.svg?raw';
+import arrow_forward from '@material-symbols/svg-400/outlined/arrow_forward.svg?raw';
+import bookmark_added from '@material-symbols/svg-400/outlined/bookmark_added.svg?raw';
+import check_circle from '@material-symbols/svg-400/outlined/check_circle.svg?raw';
+import code from '@material-symbols/svg-400/outlined/code.svg?raw';
+import dark_mode from '@material-symbols/svg-400/outlined/dark_mode.svg?raw';
+import draw from '@material-symbols/svg-400/outlined/draw.svg?raw';
+import ink_pen from '@material-symbols/svg-400/outlined/ink_pen.svg?raw';
+import light_mode from '@material-symbols/svg-400/outlined/light_mode.svg?raw';
+import lock from '@material-symbols/svg-400/outlined/lock.svg?raw';
+import mail from '@material-symbols/svg-400/outlined/mail.svg?raw';
+import picture_as_pdf from '@material-symbols/svg-400/outlined/picture_as_pdf.svg?raw';
+import shop from '@material-symbols/svg-400/outlined/shop.svg?raw';
+import terminal from '@material-symbols/svg-400/outlined/terminal.svg?raw';
+import content_copy from '@material-symbols/svg-400/outlined/content_copy.svg?raw';
+import send from '@material-symbols/svg-400/outlined/send.svg?raw';
+import verified_user from '@material-symbols/svg-400/outlined/verified_user.svg?raw';
+
+const icons = { arrow_back, arrow_forward, bookmark_added, check_circle, code, dark_mode, draw, ink_pen, light_mode, lock, mail, picture_as_pdf, shop, terminal, verified_user, content_copy, send };
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className = '' } = Astro.props;
+const path = icons[name].match(/<path[^>]*\/>/g)?.join('') ?? '';
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 -960 960 960"
+  width={size}
+  height={size}
+  fill="currentColor"
+  aria-hidden="true"
+  class:list={['shrink-0', className]}
+  set:html={path}
+/>

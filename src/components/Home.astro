@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import { SITE } from '../config';
+import { anchors, routes, t, type Lang } from '../i18n';
+import Icon, { type IconName } from './Icon.astro';
+import Logo from './Logo.astro';
+
+import heroEs from '../assets/screenshots/es/04_sign_document.png';
+import heroEn from '../assets/screenshots/en/04_sign_document.png';
+import es1 from '../assets/screenshots/es/playstore_1.png';
+import es2 from '../assets/screenshots/es/playstore_2.png';
+import es3 from '../assets/screenshots/es/playstore_3.png';
+import es4 from '../assets/screenshots/es/playstore_4.png';
+import en1 from '../assets/screenshots/en/playstore_1.png';
+import en2 from '../assets/screenshots/en/playstore_2.png';
+import en3 from '../assets/screenshots/en/playstore_3.png';
+import en4 from '../assets/screenshots/en/playstore_4.png';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const a = anchors[lang];
+
+const hero = lang === 'es' ? heroEs : heroEn;
+const gallery = lang === 'es' ? [es1, es2, es3, es4] : [en1, en2, en3, en4];
+---
+
+<!-- 1. Hero -->
+<section id={a.download} class="max-w-6xl mx-auto px-page-margin py-section md:py-16">
+  <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+    <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-chip border border-line">
+        <Logo size={20} class="border-0" />
+        <span class="text-label-sm text-muted">{dict.hero.badge}</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <h1 class="text-display-lg-mobile md:text-display-lg text-fg text-balance">{dict.hero.title}</h1>
+        <p class="text-body-lg text-muted max-w-prose text-pretty">{dict.hero.subtitle}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md w-full sm:w-auto">
+        <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn btn-primary px-gutter-lg py-gutter-md text-label-lg">
+          <Icon name="shop" />
+          {dict.hero.playCta}
+        </a>
+        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn btn-secondary px-gutter-lg py-gutter-md text-label-lg">
+          <Icon name="code" />
+          {dict.hero.githubCta}
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 flex justify-center">
+      <div class="w-full max-w-[280px] sm:max-w-[300px] rounded-xl bg-band p-gutter-sm border border-line">
+        <div class="rounded-lg overflow-hidden border border-line bg-white">
+          <Image src={hero} alt={dict.hero.imageAlt} widths={[300, 600]} sizes="300px" loading="eager" fetchpriority="high" class="w-full h-auto block" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Características -->
+<section id={a.features} class="scroll-mt-16 border-t border-line bg-band">
+  <div class="max-w-6xl mx-auto px-page-margin py-section">
+    <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+      <h2 class="text-headline-lg text-fg text-balance">{dict.features.title}</h2>
+      <p class="text-body-md text-muted max-w-prose text-pretty">{dict.features.subtitle}</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+      {
+        dict.features.items.map((item) => (
+          <article class="h-full bg-light-surface dark:bg-dark-surface-container rounded-md p-gutter-lg border border-line flex flex-col gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center text-fg">
+              <Icon name={item.icon as IconName} />
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="text-title-md text-fg">{item.title}</h3>
+              <p class="text-body-md text-muted text-pretty">{item.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 3. Cómo funciona -->
+<section id={a.howItWorks} class="scroll-mt-16 border-t border-line">
+  <div class="max-w-6xl mx-auto px-page-margin py-section">
+    <div class="flex flex-col gap-gutter-sm mb-gutter-xl">
+      <h2 class="text-headline-lg text-fg text-balance">{dict.howItWorks.title}</h2>
+      <p class="text-body-md text-muted max-w-prose text-pretty">{dict.howItWorks.subtitle}</p>
+    </div>
+
+    <ol class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+      {
+        dict.howItWorks.steps.map((step, i) => (
+          <li class="h-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-line p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="text-label-sm text-muted">
+                {dict.howItWorks.stepLabel} {i + 1}
+              </span>
+              <Icon name={step.icon as IconName} size={22} class="text-fg" />
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="text-headline-md text-fg">{step.title}</h3>
+              <p class="text-body-md text-muted text-pretty">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- 4. Galería de capturas -->
+<section id={a.screenshots} class="scroll-mt-16 border-t border-line bg-band">
+  <div class="max-w-6xl mx-auto px-page-margin py-section">
+    <div class="flex flex-col gap-gutter-sm mb-gutter-lg">
+      <h2 class="text-headline-lg text-fg text-balance">{dict.screenshots.title}</h2>
+      <p class="text-body-md text-muted max-w-prose text-pretty">{dict.screenshots.subtitle}</p>
+    </div>
+
+    <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory pb-gutter-md -mx-page-margin px-page-margin lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 lg:overflow-visible" role="region" aria-label={dict.screenshots.regionLabel} tabindex="0">
+      {
+        gallery.map((img, i) => (
+          <figure class="flex-none w-[240px] sm:w-[272px] lg:w-auto snap-start rounded-lg overflow-hidden border border-line bg-light-surface dark:bg-dark-surface-container flex flex-col">
+            <Image src={img} alt={`${dict.screenshots.altPrefix}: ${dict.screenshots.captions[i]}`} widths={[272, 544]} sizes="272px" class="w-full h-auto block" />
+            <figcaption class="text-label-md text-fg p-gutter-md border-t border-line">{dict.screenshots.captions[i]}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 5. Bloque de privacidad -->
+<section class="border-t border-line">
+  <div class="max-w-6xl mx-auto px-page-margin py-section">
+    <div class="rounded-xl bg-light-primary dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface border border-line p-gutter-xl md:p-section flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-md max-w-2xl">
+        <div class="inline-flex items-center gap-gutter-sm">
+          <Icon name="verified_user" size={24} />
+          <span class="text-label-sm text-light-on-primary-container dark:text-dark-on-surface-variant">{dict.privacyBlock.eyebrow}</span>
+        </div>
+        <h2 class="text-headline-lg text-balance">{dict.privacyBlock.title}</h2>
+        <p class="text-body-lg text-light-on-primary-container dark:text-dark-on-surface-variant text-pretty">{dict.privacyBlock.text}</p>
+      </div>
+      <div class="shrink-0">
+        <a href={routes.privacy[lang]} class="btn px-gutter-lg py-gutter-md text-label-lg bg-light-surface text-light-on-surface hover:bg-light-surface-container dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-secondary">
+          {dict.privacyBlock.cta}
+          <Icon name="arrow_forward" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+---
+import { SITE } from '../config';
+import { routes, t, type Lang, type PageKey } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const dict = t(lang);
+---
+
+<footer class="border-t border-line bg-page">
+  <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-sm max-w-sm">
+        <a href={routes.home[lang]} class="inline-flex items-center gap-gutter-sm self-start">
+          <Logo size={32} />
+          <span class="text-title-md text-fg">{SITE.name}</span>
+        </a>
+        <p class="text-body-md text-muted text-pretty">{dict.footer.tagline}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href={routes.privacy[lang]} class="text-label-md link-muted">{dict.footer.privacy}</a>
+        <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer" class="text-label-md link-muted">GitHub</a>
+        <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer" class="text-label-md link-muted">Google Play</a>
+        <a href={routes.contact[lang]} class="text-label-md link-muted">{dict.footer.contact}</a>
+      </div>
+
+      <div class="self-start">
+        <LangSwitch lang={lang} page={page} />
+      </div>
+    </div>
+
+    <div class="pt-gutter-lg border-t border-line flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+      <p class="text-body-sm text-muted">{dict.footer.copyright}</p>
+      <p class="text-label-sm text-muted tabular-nums">v{SITE.version} · {dict.footer.local}</p>
+    </div>
+  </div>
+</footer>

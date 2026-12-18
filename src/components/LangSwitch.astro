@@ -1,0 +1,26 @@
+---
+import { languages, routes, t, type Lang, type PageKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const dict = t(lang);
+---
+
+<div class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-chip border border-line" role="group" aria-label={dict.nav.langSelector}>
+  {
+    (Object.keys(languages) as Lang[]).map((code) =>
+      code === lang ? (
+        <span aria-current="true" class="px-3 py-1 rounded-full btn-primary text-label-sm">
+          {languages[code]}
+        </span>
+      ) : (
+        <a href={routes[page][code]} hreflang={code} lang={code} class="px-3 py-1 rounded-full link-muted text-label-sm" data-lang-link={code}>
+          {languages[code]}
+        </a>
+      ),
+    )
+  }
+</div>

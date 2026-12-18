@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto — Firmo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0A0A0A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#27272A',
+        'light-on-primary-container': '#E4E4E7',
+        'light-secondary': '#18181B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#0A0A0A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0A0A0A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E4E7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAFAFA',
+        'light-surface-container': '#F4F4F5',
+        'light-surface-container-high': '#E4E4E7',
+        'light-surface-container-highest': '#D4D4D8',
+        'light-on-surface': '#0A0A0A',
+        'light-surface-variant': '#F4F4F5',
+        'light-on-surface-variant': '#52525B',
+        'light-outline': '#71717A',
+        'light-outline-variant': '#E4E4E7',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAFAFA',
+        'dark-primary': '#FAFAFA',
+        'dark-on-primary': '#0A0A0A',
+        'dark-primary-container': '#27272A',
+        'dark-on-primary-container': '#F4F4F5',
+        'dark-secondary': '#E4E4E7',
+        'dark-on-secondary': '#0A0A0A',
+        'dark-secondary-container': '#27272A',
+        'dark-on-secondary-container': '#FAFAFA',
+        'dark-error': '#F87171',
+        'dark-on-error': '#450A0A',
+        'dark-error-container': '#7F1D1D',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#09090B',
+        'dark-on-background': '#FAFAFA',
+        'dark-surface': '#09090B',
+        'dark-surface-container-lowest': '#09090B',
+        'dark-surface-container-low': '#18181B',
+        'dark-surface-container': '#18181B',
+        'dark-surface-container-high': '#27272A',
+        'dark-surface-container-highest': '#3F3F46',
+        'dark-on-surface': '#FAFAFA',
+        'dark-surface-variant': '#27272A',
+        'dark-on-surface-variant': '#A1A1AA',
+        'dark-outline': '#71717A',
+        'dark-outline-variant': '#27272A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('firmo-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Header (identical to LandingPage.html & PoliticaPrivacidad.html) -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPCEtLSBXaGl0ZSBiYWNrZ3JvdW5kIChQbGF5IFN0b3JlIGFwcGxpZXMgaXRzIG93biByb3VuZGVkIG1hc2spLiAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gQmxhY2sgcm91bmRlZCBzcXVhcmU6IH42MSUgb2YgdGhlIGljb24gKHNhbWUgYXMgdGhlIDQ0ZHAgbGF1bmNoZXIgZm9yZWdyb3VuZCksIGNvcm5lciByYWRpdXMgPSAxLzMgb2YgaXRzIHNpZGUuIC0tPgogIDxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iMzEyIiBoZWlnaHQ9IjMxMiIgcng9IjEwNCIgcnk9IjEwNCIgZmlsbD0iIzBBMEEwQSIvPgogIDwhLS0gaWNfaW5rX3BlbiAoTWF0ZXJpYWwgU3ltYm9scywgdmlld0JveCAwIC05NjAgOTYwIDk2MCkgYXQgaGFsZiB0aGUgc3F1YXJlIHNpZGU6IDE1NnB4LCBjZW50ZXJlZC4gLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc4IDE3OCkgc2NhbGUoMC4xNjI1KSB0cmFuc2xhdGUoMCA5NjApIj4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Im00OTAtNTI3IDM3IDM3IDIxNy0yMTctMzctMzctMjE3IDIxN1pNMjAwLTIwMGgzN2wyMzMtMjMzLTM3LTM3LTIzMyAyMzN2MzdabTM1NS0yMDVMNDA1LTU1NWwxNjctMTY3LTI5LTI5LTIxOSAyMTktNTYtNTYgMjE4LTIxOXEyNC0yNCA1Ni41LTI0dDU2LjUgMjRsMjkgMjkgNTAtNTBxMTItMTIgMjguNS0xMnQyOC41IDEybDkzIDkzcTEyIDEyIDEyIDI4LjVUODI4LTY3OEw1NTUtNDA1Wk0yNzAtMTIwSDEyMHYtMTUwbDI4NS0yODUgMTUwIDE1MC0yODUgMjg1WiIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Icono de Firmo" class="w-9 h-9 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Firmo</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../landing-page/LandingPage.html#caracteristicas" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Características</a>
+          <a href="../landing-page/LandingPage.html#como-funciona" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Cómo funciona</a>
+          <a href="../landing-page/LandingPage.html#capturas" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Capturas</a>
+          <a href="../politica-privacidad/PoliticaPrivacidad.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Privacidad</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" type="button" aria-label="Cambiar entre modo claro y oscuro" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span id="theme-icon-dark" class="material-symbols-outlined text-[20px] dark:hidden" aria-hidden="true">dark_mode</span>
+            <span id="theme-icon-light" class="material-symbols-outlined text-[20px] hidden dark:inline-block" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="../landing-page/LandingPage.html#descargar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-secondary active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Google Play</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <div class="max-w-5xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col items-start gap-gutter-md">
+          <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Volver al inicio</span>
+          </a>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Contacto
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+            ¿Has detectado algún problema, quieres sugerir una mejora o necesitas ayuda con la app? Escríbenos por el canal que prefieras.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Direct channels -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+                </div>
+                <button id="copy-email-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-email-label" data-design-text-token="label-sm" class="font-label text-label-sm">Copiar</span>
+                </button>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Correo electrónico</h2>
+                <a href="mailto:hola@firmo.app" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4">hola@firmo.app</a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Para consultas generales, soporte o cuestiones de privacidad.
+                </p>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">GitHub Issues</h2>
+                <a href="https://github.com/firmo-app/firmo/issues" target="_blank" rel="noopener noreferrer" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface underline underline-offset-4">github.com/firmo-app/firmo</a>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  El mejor sitio para reportar errores, proponer mejoras o contribuir con traducciones.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-7">
+            <form id="contact-form" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                  Enviar un mensaje
+                </h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Este formulario abre tu cliente de correo o prepara tu consulta sin almacenar datos en servidores.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Nombre</span>
+                  <input type="text" name="name" required placeholder="Tu nombre" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+                </label>
+
+                <label class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Correo electrónico</span>
+                  <input type="email" name="email" required placeholder="tu@correo.com" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+                </label>
+              </div>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Asunto</span>
+                <select name="topic" class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+                  <option value="Consulta general">Consulta general</option>
+                  <option value="Reportar un error">Reportar un error</option>
+                  <option value="Sugerencia o mejora">Sugerencia o mejora</option>
+                  <option value="Privacidad">Privacidad</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Mensaje</span>
+                <textarea name="message" rows="4" required placeholder="Cuéntanos en qué podemos ayudarte..." class="rounded-sm border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-0"></textarea>
+              </label>
+
+              <div id="contact-success" hidden class="rounded-sm bg-light-surface dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-on-surface dark:text-dark-on-surface shrink-0" aria-hidden="true">check_circle</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface text-pretty">
+                  Consulta preparada. Si no se abrió tu gestor de correo automáticamente, puedes escribirnos directamente a hola@firmo.app.
+                </p>
+              </div>
+
+              <div class="flex items-center justify-end">
+                <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-secondary active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Enviar mensaje</span>
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Footer (identical to LandingPage.html & PoliticaPrivacidad.html) -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-6xl mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-sm">
+            <a href="../landing-page/LandingPage.html" class="inline-flex items-center gap-gutter-sm">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+CiAgPCEtLSBXaGl0ZSBiYWNrZ3JvdW5kIChQbGF5IFN0b3JlIGFwcGxpZXMgaXRzIG93biByb3VuZGVkIG1hc2spLiAtLT4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gQmxhY2sgcm91bmRlZCBzcXVhcmU6IH42MSUgb2YgdGhlIGljb24gKHNhbWUgYXMgdGhlIDQ0ZHAgbGF1bmNoZXIgZm9yZWdyb3VuZCksIGNvcm5lciByYWRpdXMgPSAxLzMgb2YgaXRzIHNpZGUuIC0tPgogIDxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iMzEyIiBoZWlnaHQ9IjMxMiIgcng9IjEwNCIgcnk9IjEwNCIgZmlsbD0iIzBBMEEwQSIvPgogIDwhLS0gaWNfaW5rX3BlbiAoTWF0ZXJpYWwgU3ltYm9scywgdmlld0JveCAwIC05NjAgOTYwIDk2MCkgYXQgaGFsZiB0aGUgc3F1YXJlIHNpZGU6IDE1NnB4LCBjZW50ZXJlZC4gLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc4IDE3OCkgc2NhbGUoMC4xNjI1KSB0cmFuc2xhdGUoMCA5NjApIj4KICAgIDxwYXRoIGZpbGw9IiNGRkZGRkYiIGQ9Im00OTAtNTI3IDM3IDM3IDIxNy0yMTctMzctMzctMjE3IDIxN1pNMjAwLTIwMGgzN2wyMzMtMjMzLTM3LTM3LTIzMyAyMzN2MzdabTM1NS0yMDVMNDA1LTU1NWwxNjctMTY3LTI5LTI5LTIxOSAyMTktNTYtNTYgMjE4LTIxOXEyNC0yNCA1Ni41LTI0dDU2LjUgMjRsMjkgMjkgNTAtNTBxMTItMTIgMjguNS0xMnQyOC41IDEybDkzIDkzcTEyIDEyIDEyIDI4LjVUODI4LTY3OEw1NTUtNDA1Wk0yNzAtMTIwSDEyMHYtMTUwbDI4NS0yODUgMTUwIDE1MC0yODUgMjg1WiIvPgogIDwvZz4KPC9zdmc+Cg==" alt="Icono de Firmo" class="w-8 h-8 rounded-sm border border-light-outline-variant dark:border-dark-outline-variant">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Firmo</span>
+            </a>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              App móvil gratuita y de código abierto para firmar documentos PDF directamente en tu dispositivo.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="../politica-privacidad/PoliticaPrivacidad.html" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Política de privacidad</a>
+            <a href="https://github.com/firmo-app/firmo" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">GitHub</a>
+            <a href="https://play.google.com/store/apps" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Google Play</a>
+            <a href="../contacto/Contacto.html" aria-current="page" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change">Contacto</a>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant self-start" role="group" aria-label="Selector de idioma">
+            <button type="button" data-lang-btn="es" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm transition-colors duration-state-change">ES</button>
+            <button type="button" data-lang-btn="en" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm transition-colors duration-state-change">EN</button>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            © 2026 Firmo · Software libre bajo licencia MIT.
+          </p>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            v1.0.0 · 100 % local
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          try {
+            localStorage.setItem('firmo-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-email-btn');
+      var copyLabel = document.getElementById('copy-email-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('hola@firmo.app').catch(function () {});
+          }
+          copyLabel.textContent = 'Copiado';
+          setTimeout(function () {
+            copyLabel.textContent = 'Copiar';
+          }, 2000);
+        });
+      }
+
+      var form = document.getElementById('contact-form');
+      var successBox = document.getElementById('contact-success');
+      if (form && successBox) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          successBox.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

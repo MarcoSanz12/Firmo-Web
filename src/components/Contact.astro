@@ -1,0 +1,155 @@
+---
+import { SITE } from '../config';
+import { routes, t, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const dict = t(lang);
+const c = dict.contact;
+const field =
+  'rounded-sm border border-line bg-light-surface dark:bg-dark-surface text-fg placeholder:text-[#71717a] px-gutter-md py-gutter-sm text-body-md outline-none focus:border-light-primary dark:focus:border-dark-primary';
+const card = 'rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-line';
+const iconCircle =
+  'w-10 h-10 rounded-full bg-light-surface dark:bg-dark-surface-container-high border border-line flex items-center justify-center text-fg';
+const githubLabel = SITE.githubUrl.replace('https://', '');
+---
+
+<div class="max-w-5xl mx-auto px-page-margin py-section md:py-16 flex flex-col gap-gutter-xl">
+  <div class="flex flex-col items-start gap-gutter-md">
+    <a href={routes.home[lang]} class="inline-flex items-center gap-gutter-xs text-label-md link-muted">
+      <Icon name="arrow_back" size={18} />
+      {c.back}
+    </a>
+    <h1 class="text-display-lg-mobile md:text-display-lg text-fg text-balance">{c.title}</h1>
+    <p class="text-body-lg text-muted max-w-prose text-pretty">{c.intro}</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+    <!-- Canales directos -->
+    <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+      {
+        SITE.contactEmail && (
+          <article class:list={[card, 'p-gutter-lg flex flex-col gap-gutter-md']}>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class={iconCircle}>
+                <Icon name="mail" />
+              </div>
+              <button
+                id="copy-email-btn"
+                type="button"
+                aria-label={c.copyLabel}
+                data-email={SITE.contactEmail}
+                data-copy={c.copy}
+                data-copied={c.copied}
+                class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full btn-secondary transition-colors"
+              >
+                <Icon name="content_copy" size={16} />
+                <span id="copy-email-label" class="text-label-sm" aria-live="polite">{c.copy}</span>
+              </button>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="text-title-md text-fg">{c.emailTitle}</h2>
+              <a href={`mailto:${SITE.contactEmail}`} class="text-body-md text-fg underline underline-offset-4 break-all">{SITE.contactEmail}</a>
+              <p class="text-body-sm text-muted text-pretty">{c.emailText}</p>
+            </div>
+          </article>
+        )
+      }
+
+      <article class:list={[card, 'p-gutter-lg flex flex-col gap-gutter-md']}>
+        <div class={iconCircle}>
+          <Icon name="code" />
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="text-title-md text-fg">{c.githubTitle}</h2>
+          <a href={SITE.githubIssuesUrl} target="_blank" rel="noopener noreferrer" class="text-body-md text-fg underline underline-offset-4">{githubLabel}</a>
+          <p class="text-body-sm text-muted text-pretty">{c.githubText}</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Formulario: abre la app de correo con el mensaje preparado (mailto), sin servidor -->
+    {
+      SITE.contactEmail && (
+        <div class="lg:col-span-7">
+          <form
+            id="contact-form"
+            data-to={SITE.contactEmail}
+            data-from-label={c.fromLabel}
+            class:list={[card, 'p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg']}
+          >
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 class="text-headline-md text-fg">{c.formTitle}</h2>
+              <p class="text-body-sm text-muted">{c.formText}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-fg">{c.name}</span>
+                <input type="text" name="name" required autocomplete="name" placeholder={c.namePlaceholder} class={field} />
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="text-label-md text-fg">{c.email}</span>
+                <input type="email" name="email" required autocomplete="email" placeholder={c.emailPlaceholder} class={field} />
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-fg">{c.topic}</span>
+              <select name="topic" class={field}>
+                {c.topics.map((topic) => <option value={topic}>{topic}</option>)}
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="text-label-md text-fg">{c.message}</span>
+              <textarea name="message" rows="5" required placeholder={c.messagePlaceholder} class={field} />
+            </label>
+            <div id="contact-success" hidden class="rounded-sm bg-light-surface dark:bg-dark-surface-container-high border border-line p-gutter-md flex items-start gap-gutter-sm" role="status">
+              <Icon name="check_circle" class="text-fg" />
+              <p class="text-body-sm text-fg text-pretty">
+                {c.success} <a href={`mailto:${SITE.contactEmail}`} class="underline underline-offset-2">{SITE.contactEmail}</a>.
+              </p>
+            </div>
+            <div class="flex items-center justify-end">
+              <button type="submit" class="w-full sm:w-auto btn btn-primary px-gutter-lg py-gutter-md text-label-lg">
+                {c.submit}
+                <Icon name="send" />
+              </button>
+            </div>
+          </form>
+        </div>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+  copyBtn?.addEventListener('click', async () => {
+    const { email = '', copy = '', copied = '' } = copyBtn.dataset;
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {}
+    if (copyLabel) {
+      copyLabel.textContent = copied;
+      setTimeout(() => (copyLabel.textContent = copy), 2000);
+    }
+  });
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const topic = String(data.get('topic') ?? '');
+    const message = String(data.get('message') ?? '').trim();
+    const subject = `[Firmo] ${topic}`;
+    const body = `${message}\n\n—\n${form.dataset.fromLabel}: ${name} <${email}>`;
+    window.location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const success = document.getElementById('contact-success');
+    if (success) success.hidden = false;
+  });
+</script>

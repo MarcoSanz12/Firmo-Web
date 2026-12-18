@@ -1,0 +1,23 @@
+---
+import Icon from '../components/Icon.astro';
+import Base from '../layouts/Base.astro';
+import { routes, t } from '../i18n';
+const dict = t('es');
+const en = t('en');
+---
+
+<Base lang="es" page="notFound" title={dict.meta.notFoundTitle} description={dict.notFound.text} noindex>
+  <section class="max-w-3xl mx-auto px-page-margin py-16 flex flex-col items-start gap-gutter-lg">
+    <p class="text-label-md text-muted tabular-nums">404</p>
+    <h1 class="text-display-lg-mobile md:text-display-lg text-fg">{dict.notFound.title}</h1>
+    <p class="text-body-lg text-muted">{dict.notFound.text}</p>
+    <p class="text-body-md text-muted" lang="en">{en.notFound.text}</p>
+    <div class="flex flex-wrap gap-gutter-md">
+      <a href={routes.home.es} class="btn btn-primary px-gutter-lg py-gutter-md text-label-lg">
+        <Icon name="arrow_back" />
+        {dict.notFound.cta}
+      </a>
+      <a href={routes.home.en} lang="en" class="btn btn-secondary px-gutter-lg py-gutter-md text-label-lg">{en.notFound.cta}</a>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,46 @@
+---
+import { SITE } from '../config';
+import { anchors, routes, t, type Lang, type PageKey } from '../i18n';
+import Icon from './Icon.astro';
+import LangSwitch from './LangSwitch.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+const { lang, page } = Astro.props;
+const dict = t(lang);
+const a = anchors[lang];
+// En la portada las anclas son locales; en el resto de páginas apuntan a la portada.
+const home = page === 'home' ? '' : routes.home[lang];
+---
+
+<header class="sticky top-0 z-30 bg-light-surface/90 dark:bg-dark-surface/90 backdrop-blur border-b border-line">
+  <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+    <a href={routes.home[lang]} class="inline-flex items-center gap-gutter-sm rounded-sm" aria-label={dict.nav.home}>
+      <Logo size={36} />
+      <span class="text-headline-md text-fg">{SITE.name}</span>
+    </a>
+
+    <nav aria-label={dict.nav.label} class="hidden md:flex items-center gap-gutter-lg">
+      <a href={`${home}#${a.features}`} class="text-label-md link-muted">{dict.nav.features}</a>
+      <a href={`${home}#${a.howItWorks}`} class="text-label-md link-muted">{dict.nav.howItWorks}</a>
+      <a href={`${home}#${a.screenshots}`} class="text-label-md link-muted">{dict.nav.screenshots}</a>
+      <a href={routes.privacy[lang]} class="text-label-md link-muted" aria-current={page === 'privacy' ? 'page' : undefined}>{dict.nav.privacy}</a>
+    </nav>
+
+    <div class="flex items-center gap-gutter-sm">
+      <div class="hidden sm:block">
+        <LangSwitch lang={lang} page={page} />
+      </div>
+      <button id="theme-toggle" type="button" aria-label={dict.nav.themeToggle} class="btn btn-secondary w-10 h-10">
+        <Icon name="dark_mode" class="dark:hidden" />
+        <Icon name="light_mode" class="hidden dark:block" />
+      </button>
+      <a href={SITE.playStoreUrl} target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex btn btn-primary px-gutter-md py-gutter-sm text-label-md">
+        Google Play
+      </a>
+    </div>
+  </div>
+</header>
